@@ -1,0 +1,121 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Fase 0 — Ejercicios de pandas</title>
+<style>
+  :root {
+    --bg: #f7f7f5; --card: #ffffff; --text: #1d1d1b; --muted: #66665f;
+    --border: #e2e2dc; --hint-bg: #fff8e1; --hint-border: #f0d87a;
+    --done: #2e7d32; --doing: #b26a00; --todo: #5b5b55;
+    --code-bg: #efeee9;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root:not([data-theme="light"]) {
+      --bg: #161615; --card: #1f1f1d; --text: #ecece8; --muted: #a3a39b;
+      --border: #33332f; --hint-bg: #2b2716; --hint-border: #6b5d20;
+      --done: #7bc47f; --doing: #f0b45a; --todo: #a3a39b; --code-bg: #2a2a27;
+    }
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0; background: var(--bg); color: var(--text);
+    font: 16px/1.6 system-ui, -apple-system, "Segoe UI", sans-serif;
+  }
+  main { max-width: 820px; margin: 0 auto; padding: 2.5rem 1.25rem 4rem; }
+  h1 { font-size: 1.8rem; margin: 0 0 .25rem; }
+  .sub { color: var(--muted); margin: 0 0 2rem; }
+  h2 { font-size: 1.15rem; margin: 2.5rem 0 1rem; text-transform: uppercase;
+       letter-spacing: .06em; color: var(--muted); }
+  .card {
+    background: var(--card); border: 1px solid var(--border);
+    border-radius: 10px; padding: 1.25rem 1.4rem; margin-bottom: 1rem;
+  }
+  .head { display: flex; align-items: center; gap: .75rem; flex-wrap: wrap; }
+  .head h3 { margin: 0; font-size: 1.1rem; }
+  .badge {
+    font-size: .75rem; font-weight: 600; padding: .15rem .6rem;
+    border-radius: 999px; border: 1px solid currentColor;
+  }
+  .done { color: var(--done); } .doing { color: var(--doing); } .todo { color: var(--todo); }
+  .statement { margin: .8rem 0; }
+  .hint {
+    background: var(--hint-bg); border: 1px solid var(--hint-border);
+    border-radius: 8px; padding: .75rem 1rem; margin-top: .8rem; font-size: .95rem;
+  }
+  .hint strong { display: block; margin-bottom: .2rem; }
+  code {
+    background: var(--code-bg); padding: .1rem .35rem; border-radius: 4px;
+    font: .9em ui-monospace, "SF Mono", Menlo, Consolas, monospace;
+  }
+  ul { margin: .4rem 0 0 1.2rem; padding: 0; }
+  .missing { margin-top: .8rem; font-size: .95rem; color: var(--doing); }
+</style>
+</head>
+<body>
+<main>
+  <h1>Fase 0 — Fundamentos de pandas</h1>
+  <p class="sub">Dataset: <code>data/raw/LaLiga_Matches.csv</code> (11664 partidos, 1995-96 a 2019-20) · Notebook: <code>notebooks/00_fundamentos_pandas.ipynb</code></p>
+
+  <h2>Ya hecho</h2>
+  <div class="card">
+    <div class="head"><h3>Preparación y exploración</h3><span class="badge done">Hecho</span></div>
+    <ul>
+      <li>Entorno <code>.venv</code> con pandas y Jupyter, kernel funcionando en Cursor.</li>
+      <li>Carga del CSV con <code>read_csv</code> (ruta relativa <code>../data/raw/...</code> desde <code>notebooks/</code>).</li>
+      <li><code>df.head()</code>, <code>df.info()</code> y <code>df.describe()</code> interpretados: 2 nulos en <code>HTHG</code>/<code>HTAG</code>, <code>Date</code> es texto, distribución de goles con cola a la derecha.</li>
+      <li>Limpieza de la errata <code>Villareal</code> → <code>Villarreal</code> en <code>HomeTeam</code> y <code>AwayTeam</code>.</li>
+    </ul>
+  </div>
+
+  <h2>Ejercicios</h2>
+
+  <div class="card">
+    <div class="head"><h3>Ejercicio 1</h3><span class="badge doing">Casi hecho</span></div>
+    <p class="statement">Calcula el número total de goles que ha marcado cada equipo en toda su historia, sumando los goles que marcó como local y los que marcó como visitante. Con ese resultado, determina mediante código (no mirando la tabla) qué equipo es el máximo goleador histórico.</p>
+    <div class="hint"><strong>Pista</strong>
+      Agrupa por <code>HomeTeam</code> sumando <code>FTHG</code>, agrupa por <code>AwayTeam</code> sumando <code>FTAG</code>, guarda cada resultado en una variable y súmalas entre sí (pandas alinea automáticamente por nombre de equipo). Sobre el total, usa <code>idxmax()</code> para obtener la etiqueta (nombre) del valor máximo, en vez de <code>max()</code>, que solo te daría el número.
+    </div>
+    <p class="missing">Te falta: la última línea con <code>idxmax()</code> sobre <code>home + away</code>.</p>
+  </div>
+
+  <div class="card">
+    <div class="head"><h3>Ejercicio 2</h3><span class="badge todo">Pendiente</span></div>
+    <p class="statement">Para cada equipo, calcula su promedio de goles por partido jugando como local y, por separado, su promedio jugando como visitante. Observa si hay una diferencia sistemática entre ambos.</p>
+    <div class="hint"><strong>Pista</strong>
+      Mismo patrón que el ejercicio 1, pero cambiando la agregación: en vez de <code>.sum()</code> usa <code>.mean()</code>. Uno de los dos promedios debería salir claramente más alto para casi todos los equipos — eso es la «ventaja de local», un efecto real del fútbol.
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="head"><h3>Ejercicio 3</h3><span class="badge todo">Pendiente</span></div>
+    <p class="statement">Encuentra los 5 partidos con más goles en total (goles del local + goles del visitante) de todo el dataset y muestra sus filas completas.</p>
+    <div class="hint"><strong>Pista</strong>
+      Primero crea una columna nueva en <code>df</code> con la suma <code>FTHG + FTAG</code> (asignación del tipo <code>df['nombre_nuevo'] = ...</code>). Después ordena el DataFrame por esa columna de mayor a menor con <code>sort_values</code> (revisa el parámetro <code>ascending</code>) y quédate con las primeras 5 filas con <code>.head(5)</code>. Atajo alternativo: el método <code>nlargest</code>.
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="head"><h3>Ejercicio 4</h3><span class="badge todo">Pendiente</span></div>
+    <p class="statement">Cuenta cuántos partidos hay registrados en cada temporada. El resultado debe asociar cada temporada con su número de partidos.</p>
+    <div class="hint"><strong>Pista</strong>
+      Tienes la columna <code>Season</code> directamente, no necesitas tocar <code>Date</code>. Quieres «contar cuántas filas hay por cada valor distinto de <code>Season</code>» — el método <code>value_counts()</code> de una Series hace justo eso en una sola llamada. Alternativa: <code>groupby('Season')</code> seguido de <code>.size()</code>.
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="head"><h3>Ejercicio 5</h3><span class="badge todo">Pendiente</span></div>
+    <p class="statement">Crea un subconjunto de <code>df</code> filtrando solo algunos partidos (por ejemplo, los que tienen más de 5 goles del local), guárdalo en una variable e intenta modificar una de sus columnas. Esto debe provocar un <code>SettingWithCopyWarning</code>. Lee el mensaje completo y explica con tus palabras por qué pandas lo emite.</p>
+    <div class="hint"><strong>Pista</strong>
+      El filtro es del tipo <code>df[df['FTHG'] &gt; 5]</code> guardado en una variable <strong style="display:inline">sin</strong> añadir <code>.copy()</code>. Luego intenta asignar un valor a una columna de ese subconjunto. El motivo del warning: pandas no sabe si ese subconjunto filtrado es una copia independiente o una «vista» que apunta a las filas originales de <code>df</code>, así que no puede garantizar si tu modificación afectaría o no al <code>df</code> original — por eso avisa.
+    </div>
+  </div>
+
+  <h2>Para pasar a la Fase 1</h2>
+  <div class="card">
+    <p style="margin:0">Cuando puedas responder los ejercicios 1–4 sin mirar la documentación de pandas cada dos líneas, y hayas entendido el warning del ejercicio 5.</p>
+  </div>
+</main>
+</body>
+</html>
